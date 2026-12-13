@@ -195,9 +195,20 @@ async function openPlayer(item,tab) {
     season.onchange=update;ep.onchange=pick;update();
   } catch {
     if(generation!==token)return;
-    controls.replaceChildren(element('p','La liste des épisodes est indisponible.','note'));
-    const retry=element('button','Réessayer','secondary');retry.onclick=()=>openPlayer(item,tab);
-    actions.replaceChildren(retry,link('Ouvrir Frembed ↗',FREM));
+    const explanation=element('p','La liste des épisodes est indisponible. Indique la saison et l’épisode que tu veux regarder.','note');
+    const form=element('form',undefined,'player-actions');
+    const numberField=(label,min)=>{
+      const wrapper=element('label',label),input=element('input');
+      input.type='number';input.inputMode='numeric';input.min=String(min);input.step='1';
+      input.value='1';input.required=true;wrapper.append(input);form.append(wrapper);return input;
+    };
+    const season=numberField('Saison',0),episode=numberField('Épisode',1);
+    const play=element('button','Lancer le lecteur','primary');play.type='submit';form.append(play);
+    const episodeURL=()=>FREM+'/embed/serie/'+item.id+'?sa='+Number(season.value)+'&epi='+Number(episode.value);
+    form.onsubmit=event=>{event.preventDefault();mountFrame(episodeURL(),item.name,media,actions);};
+    const updateLink=()=>{media.replaceChildren();actions.replaceChildren();if(form.checkValidity())actions.append(link('Ouvrir sur Frembed ↗',episodeURL()));};
+    form.addEventListener('input',updateLink);
+    controls.replaceChildren(explanation,form);updateLink();
   }
 }
 $('#close').onclick=()=>$('#player').close();$('#player').addEventListener('close',clearMedia);
