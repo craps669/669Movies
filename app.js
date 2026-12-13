@@ -140,15 +140,22 @@ async function livePlayer(item,token,body) {
   const note=element('p','Chargement du direct…','note');
   body.append(video,note,link('Ouvrir sur Pluto TV ↗','https://pluto.tv/fr/live-tv/'+item.id));
   const failed=()=>{if(token===generation)note.textContent='Ce flux est indisponible ici. Tu peux essayer le lecteur Pluto TV.';};
-  video.onplaying=()=>{note.textContent='En direct';};video.onerror=failed;
-  if(video.canPlayType('application/vnd.apple.mpegurl')) {video.src=item.url;return;}
-  try {
-    const Hls=await hlsClass();
-    if(token!==generation)return;
-    if(!Hls?.isSupported()){failed();return;}
-    engine=new Hls();engine.on(Hls.Events.ERROR,(_,data)=>{if(data.fatal)failed();});
-    engine.loadSource(item.url);engine.attachMedia(video);
-  } catch {failed();}
+  video.onplaying=()=>{note.textContent='En direct';};
+  const useHls=async()=>{
+    video.onerror=failed;
+    try {
+      const Hls=await hlsClass();
+      if(token!==generation)return;
+      if(!Hls?.isSupported()){failed();return;}
+      video.removeAttribute('src');video.load();
+      engine=new Hls();engine.on(Hls.Events.ERROR,(_,data)=>{if(data.fatal)failed();});
+      engine.on(Hls.Events.MANIFEST_PARSED,()=>{video.play().catch(()=>{note.textContent='Appuie sur Lecture pour lancer le direct.';});});
+      engine.loadSource(item.url);engine.attachMedia(video);
+    } catch {failed();}
+  };
+  if(video.canPlayType('application/vnd.apple.mpegurl')){
+    video.onerror=()=>{if(token===generation)useHls();};video.src=item.url;
+  } else {await useHls();}
 }
 function mountFrame(url,title,container,actions) {
   const iframe=element('iframe');iframe.title=title;iframe.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';iframe.allowFullscreen=true;
