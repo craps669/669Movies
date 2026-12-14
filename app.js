@@ -138,8 +138,8 @@ function hlsClass() {
 async function livePlayer(item,token,body) {
   const video=element('video');video.controls=true;video.playsInline=true;video.autoplay=true;
   const note=element('p','Chargement du direct…','note');
-  body.append(video,note,link('Ouvrir sur Pluto TV ↗','https://pluto.tv/fr/live-tv/'+item.id));
-  const failed=()=>{if(token===generation)note.textContent='Ce flux est indisponible ici. Tu peux essayer le lecteur Pluto TV.';};
+  body.append(video,note);
+  const failed=()=>{if(token===generation)note.textContent='Ce serveur est indisponible.';};
   video.onplaying=()=>{note.textContent='En direct';};
   const useHls=async()=>{
     video.onerror=failed;
@@ -161,23 +161,23 @@ function mountFrame(url,title,container,actions) {
   const iframe=element('iframe');iframe.title=title;iframe.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';iframe.allowFullscreen=true;
   iframe.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-presentation');
   iframe.src=url;container.replaceChildren(iframe);
-  actions.replaceChildren(link('Ouvrir sur Frembed ↗',url));
+  actions.replaceChildren();
 }
 async function openPlayer(item,tab) {
   clearMedia();const token=generation, body=$('#body'), dialog=$('#player');
   $('#playerTitle').textContent=item.name;
-  $('#playerType').textContent=tab==='tv'?'Direct · Pluto TV':tab==='series'?'Série · Frembed':'Film · Frembed';
+  $('#playerType').textContent=tab==='tv'?'Direct · Serveur 1':tab==='series'?'Série · Serveur 1':'Film · Serveur 1';
   if(!dialog.open)dialog.showModal();
   if(tab==='tv')return livePlayer(item,token,body);
   const media=element('div');
   const controls=element('div',undefined,'player-actions');
   const actions=element('div',undefined,'player-actions');
-  const note=element('p','Le lecteur externe de Frembed peut afficher ses propres publicités.','note');
+  const note=element('p','Ce lecteur externe peut afficher des publicités.','note');
   body.append(controls,media,note,actions);
   const activate=url=>{
     const play=element('button','Lancer le lecteur','primary');
     play.onclick=()=>mountFrame(url,item.name,media,actions);
-    media.replaceChildren();actions.replaceChildren(play,link('Ouvrir sur Frembed ↗',url));
+    media.replaceChildren();actions.replaceChildren(play);
   };
   if(tab==='films'){activate(FREM+'/embed/movie/'+item.id);return;}
   const loading=element('p','Chargement des épisodes disponibles…','note');controls.append(loading);
@@ -213,7 +213,7 @@ async function openPlayer(item,tab) {
     const play=element('button','Lancer le lecteur','primary');play.type='submit';form.append(play);
     const episodeURL=()=>FREM+'/embed/serie/'+item.id+'?sa='+Number(season.value)+'&epi='+Number(episode.value);
     form.onsubmit=event=>{event.preventDefault();mountFrame(episodeURL(),item.name,media,actions);};
-    const updateLink=()=>{media.replaceChildren();actions.replaceChildren();if(form.checkValidity())actions.append(link('Ouvrir sur Frembed ↗',episodeURL()));};
+    const updateLink=()=>{media.replaceChildren();actions.replaceChildren();};
     form.addEventListener('input',updateLink);
     controls.replaceChildren(explanation,form);updateLink();
   }

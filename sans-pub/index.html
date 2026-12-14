@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111313">
+<title>669Movies — Films, séries et direct</title><link rel="icon" href="../assets/icon.svg"><link rel="stylesheet" href="../style.css"><meta http-equiv="Content-Security-Policy" content="frame-src 'none'; object-src 'none';"><script type="module" src="./player.js"></script></head>
+<body>
+<header><div class="top wrap"><a class="brand" href="./" aria-label="669Movies, accueil"><span>669</span>MOVIES</a><nav aria-label="Catalogue"><button data-tab="films" aria-pressed="true">Films</button><button data-tab="series" aria-pressed="false">Séries</button><button data-tab="animes" aria-pressed="false">Animés</button><button data-tab="tv" aria-pressed="false">Direct</button></nav><a class="searchjump" href="#query" aria-label="Rechercher">⌕</a></div></header>
+<main class="wrap"><section class="hero bunny-feature" aria-label="Film à l’affiche"><div><p class="kicker"><i></i> À l’affiche</p><h1>Big Buck Bunny</h1><p class="meta">2008 <span>·</span> Animation</p><p class="synopsis">Un lapin paisible prépare sa revanche contre trois rongeurs qui sèment la pagaille dans sa forêt.</p><button id="featured" class="primary"><span aria-hidden="true">▶</span> Voir le film</button></div></section>
+<section class="catalogue"><div class="heading"><h2 id="heading">Les films</h2><label class="available"><input type="checkbox" id="available" checked> Serveur disponible</label><label class="vf"><input type="checkbox" id="vf"> Audio français</label></div>
+<form role="search" id="filterForm"><label for="query" id="queryLabel" class="sr">Rechercher un titre</label><span aria-hidden="true">⌕</span><input id="query" type="search" autocomplete="off" placeholder="Rechercher un film, une série…"></form>
+<p id="status" role="status">Chargement du catalogue…</p>
+<div id="items" class="grid"></div><button id="more" class="secondary" hidden>Afficher la suite</button></section>
+</main><footer class="wrap">669Movies</footer>
+<dialog id="player"><div class="dialogBar"><div><p id="playerType" class="kicker"></p><h2 id="playerTitle"></h2></div><button id="close" class="secondary" aria-label="Fermer le lecteur">Fermer ×</button></div><div id="body"></div></dialog>
+</body></html>

@@ -1,0 +1,40 @@
+{
+  "films/653": [
+    {
+      "number": 1,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Nosferatu_le_vampire-Film_Murnau_1922.webm",
+      "format": "webm"
+    }
+  ],
+  "films/namakura-1917": [
+    {
+      "number": 1,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Kouichi_Jun%27ichi_-_Namakura_Gatana_%281917%29_-_4-minute_restored_version.webm",
+      "format": "webm"
+    }
+  ],
+  "films/10378": [
+    {
+      "number": 1,
+      "url": "https://media.w3.org/2010/05/bunny/movie.mp4",
+      "format": "mp4"
+    },
+    {
+      "number": 2,
+      "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+      "format": "hls"
+    }
+  ],
+  "tv/w218": [
+    {
+      "number": 1,
+      "format": "hls",
+      "url": "https://raw.githubusercontent.com/schumijo/iptv/main/playlists/francetv/franceinfo.m3u8"
+    },
+    {
+      "number": 2,
+      "format": "hls",
+      "url": "https://raw.githubusercontent.com/Paradise-91/ParaTV/main/streams/francetv/franceinfo.m3u8"
+    }
+  ]
+}
